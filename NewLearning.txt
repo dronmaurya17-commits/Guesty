@@ -1,0 +1,12 @@
+(1)We can go to mongoose virtuals and can set new property
+(2)Init folder means Initialization folder that stores the sample data 
+(3)We are writing the logic of Init in the index.js file
+(4)Method Override package used in the Edit.ejs file, forms ke andar sirf 2 request jaati POST and GET but if we want to share or convert these 2requests into PUT then we use method override
+(5)Installing EJs Mate
+(6)Ejs has includes and partiale basically they are used to build common nav bar
+(7)Font Awesome website to get sign or logos also add font awesome cdn
+(8)Validation:- (a)Client side:- frontend se data backend jaata 
+                (b)Server side:- Backend se data frntend pe aata.  Here we handle Schema and Error handling
+(9)Postman and Hopschotch API calling method 
+(10)WrapAsync used to write try and catch easily 
+(11)Express Error is used to define the custom errror that we can display for different things  
