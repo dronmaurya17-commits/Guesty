@@ -1,0 +1,30 @@
+{
+  "name": "guesty",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dronmaurya17-commits/Guesty.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/dronmaurya17-commits/Guesty/issues"
+  },
+  "homepage": "https://github.com/dronmaurya17-commits/Guesty#readme",
+  "dependencies": {
+    "ejs": "^7.0.1",
+    "ejs-mate": "^4.0.0",
+    "express": "^5.3.0",
+    "joi": "^18.3.2",
+    "method-override": "^3.0.0",
+    "mongoose": "^9.11.2"
+  }
+}

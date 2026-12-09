@@ -9,4 +9,5 @@
                 (b)Server side:- Backend se data frntend pe aata.  Here we handle Schema and Error handling
 (9)Postman and Hopschotch API calling method 
 (10)WrapAsync used to write try and catch easily 
-(11)Express Error is used to define the custom errror that we can display for different things  
+(11)Express Error is used to define the custom errror that we can display for different things 
+(12)JOI:- Used to Validate our schema, Remember this is not mongoose schema this is server side validation schema   

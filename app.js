@@ -8,6 +8,7 @@ const methodOverride = require("method-override")
 const ejsMate = require('ejs-mate');
 const wrapAsync = require("./utils/wrapAsync.js");
 const ExpressError = require("./utils/ExpressError.js");
+const {listingSchema} = require("./schema.js");
 //(1)** End of requiring thigs
 
 
@@ -60,6 +61,20 @@ app.get("/",(req,res)=>{
 //})
 //(6)** end 
 
+//(19)Validation for Schema(Middlewear) through JOI ab jo bhi error aaegya mostly vo joi hi bataega
+const validateListing = (req,res,next) => {
+    let {error} = listingSchema.validate(req.body);
+    if(result.error){
+        let errMsg = error.details.map((el) => el.message).join(",")
+        throw new ExpressError(400, errMsg)
+    }else{
+        next();
+    }
+}
+//(19)**End of Joi as Middle Wear
+
+
+
 
 //(7)Creating Actual Listings Route
 app.get("/listings", async (req,res)=>{
@@ -86,24 +101,41 @@ app.get("/listings/:id",async (req,res) => {
 //(9)**
 
 //(11)Creating a post request route name Create route
-app.post("/listings",wrapAsync(async (req,res,next) =>{
+app.post("/listings",validateListing,wrapAsync(async (req,res,next) =>{
 
     //Method_1:-using simple try and catch without wrapasync
-    //try {
-    //    let listing = req.body.listing;
-    //    const newListing = new Listing(listing);
-    //    await newListing.save();
-    //    res.redirect("/listings");
-    //} catch (err) {
-    //    next(err);
-    //}
-    if(!req.body.listing){
+   /* try {
+        let listing = req.body.listing;
+        const newListing = new Listing(listing);
+        await newListing.save();
+        res.redirect("/listings");
+    } catch (err) {
+        next(err);
+    }*/
+
+    //Method_2:-only checking agar req.body ke andar listing naam ki object nahi hai toh hum error throw karengye  
+    /*if(!req.body.listing){
         throw new ExpressError(400,"Send Valid Data")
     }
     let listing = req.body.listing;
     const newListing = new Listing(listing);
     await newListing.save();
+    res.redirect("/listings");*/
+
+    //Method_3:-Using Joi
+    /*let result = listingSchema.validate(req.body);
+    if(result.error){
+        throw new ExpressError(400, result.error)
+    }
+    const newListing = new Listing(listing);
+    await newListing.save();
+    res.redirect("/listings");*/
+
+    //Method_4:-Using Joi as Middlewear helps for  efficeint format by creating a specific function of it  
+    const newListing = new Listing(listing);
+    await newListing.save();
     res.redirect("/listings");
+
 })
 )
 //(11)**
@@ -117,12 +149,18 @@ app.get("/listings/:id/edit",async (req,res)=>{
 //(12)** End of Edit route
 
 //(13)Update Route
-app.put("/listings/:id",async (req,res) => {
-    if(!req.body.listing){
+app.put("/listings/:id",validateListing,async (req,res) => {
+
+    //Method_1:-only checking agar req.body ke andar listing naam ki object nahi hai toh hum error throw karengye  
+    /*if(!req.body.listing){
         throw new ExpressError(400,"Send Valid Data")
     }
     let {id} = req.params;
     await Listing.findByIdAndUpdate(id,{...req.body.listing});
+    res.redirect(`/listings/${id}`);*/
+    
+    let {id} = req.params;
+    await Listing.findByIdAndUpdate(id, {...req.body.listing});
     res.redirect(`/listings/${id}`);
 })
 //(13)** End Update
@@ -158,7 +196,7 @@ app.all('/{*splat}', (req, res, next) => {
 //(18)Using the Error.ejs to send the error
 app.use((err,req,res,next)=> {
     let {statusCode = 500,message = "Something Went Wrong!!"} = err; //error se status code aur message nikalengye
-    res.render("error.ejs",{message});
+    res.status(statusCode).render("error.ejs",{message});
 })
 //(18)** Ends
 
