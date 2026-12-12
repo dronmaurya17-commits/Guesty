@@ -1,0 +1,128 @@
+body{
+    background-color: rgb(238, 226, 226) !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container{
+    flex: 1;
+}
+
+.navbar{
+    height: 5rem;
+    background-color: whitesmoke;
+}
+
+.navbar-brand{
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.nav-link{
+    color: #d98367 !important;
+}
+
+.f-info-socials{
+    font-size: 1.3rem;
+    margin-right: 1rem;
+}
+
+.f-info-socials{
+    font-size: 1.1rem;
+}
+
+.f-info-socials,.f-info-socials,.f-info-brand{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.f-info{
+    background-color: rgb(172, 160, 160);
+    flex-wrap: wrap;
+    align-items:space-evenly;
+    text-align: center;
+}
+
+/*Listing Card Styles
+.card {
+  border: none !important;
+  margin-bottom: 2rem;
+}
+
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100% !important; 
+  object-fit: cover !important;
+}
+
+.card-body {
+  padding: 0 !important;
+}
+
+.listing-link{
+    text-decoration: none;
+}
+
+ Card Effect 
+.card-img-overlay{
+    opacity: 0;
+}
+
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: rgb(195, 224, 224);
+}*/
+
+.listing-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.listing-card {
+  border: none !important;
+  margin-bottom: 2rem;
+}
+
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+
+.card-img-top:hover{
+    background-color:whitesmoke;
+    opacity: 0.6;
+}
+
+.card-body {
+  padding: 0 !important;
+}
+
+/* new page */
+.add-btn{
+    background-color: rgb(232, 77, 15) !important;
+}
+
+/* edit page */
+.edit-btn{
+    background-color:  rgb(232, 77, 15) !important;
+}
+
+/*Show Immage*/
+.show-img{
+    height: 50vh;
+   border-radius: 1rem !important;
+   object-fit: cover !important;
+}
+
+.btns{
+    display: flex;
+}
+
+.show-card{
+    padding-left: 0;
+    padding-right: 0;
+}

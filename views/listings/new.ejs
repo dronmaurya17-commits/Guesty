@@ -1,0 +1,54 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="row">
+        <div class="col-8 offset-2">
+            <br>
+
+            <h2>Create a New List</h2>
+            <form action="/listings" method="post" novalidate class="needs-validation">
+
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" name="listing[title]" placeholder="Enter Title" class="form-control" required>
+                    <div class="invalid-feedback">Title is Missing</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="listing[description]" class="form-control" required></textarea>
+                    <div class="invalid-feedback">Add short Description</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="image" class="form-label">Image Link</label>
+                    <input type="text" name="listing[image]" placeholder="Enter URL/Link" class="form-control">
+                </div>
+
+                <div class="row">
+                        <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Price</label>
+                        <input  name="listing[price]" placeholder="Enter Amount" class="form-control" required>
+                        <div class="invalid-feedback">Numeric Price Only</div>
+                        </div>
+
+                        <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label">Country</label>
+                        <input type="text" name="listing[country]" placeholder="Enter Country" class="form-control" required>
+                        <div class="invalid-feedback">Country is Missing</div>
+                        </div>
+
+                    
+                </div>
+                
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" name="listing[location]" placeholder="Location here" class="form-control" required>
+                    <div class="invalid-feedback">Put Exact location</div>
+                </div>
+
+                <button class="btn btn-dark offset-10 add-btn mt-3">Add</button>
+            </form>
+
+        </div>
+    </div>
+      <script src="/javascripts/script.js"></script>
